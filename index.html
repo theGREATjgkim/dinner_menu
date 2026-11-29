@@ -215,7 +215,7 @@
     grid-template-columns: 1fr 1fr;
     grid-template-rows: repeat(2, minmax(min-content, 1fr));
     gap: 10px;
-    padding: 8px 16px calc(var(--safe-bottom) + 84px);
+    padding: 8px 16px calc(var(--safe-bottom) + 64px);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
@@ -510,6 +510,7 @@
   .adv-recommend-alt .adv-recommend-title { color: #6b4c7a; }
   .adv-recommend-alt .adv-recommend-items { color: #6b4c7a; font-size: 13.5px; }
 
+  .adv-row, .adv-refbox, .adv-body { min-width: 0; max-width: 100%; }
   .adv-row {
     display: flex;
     align-items: flex-start;
@@ -540,6 +541,7 @@
     color: #444444;
     word-break: keep-all;
   }
+  .adv-dishes { white-space: normal; overflow-wrap: anywhere; }
   .adv-dishes .sep { color: #ff8fa3; margin: 0 3px; }
 
   .adv-minor {
@@ -570,7 +572,7 @@
   .today-float {
     position: fixed;
     left: 50%;
-    bottom: calc(var(--safe-bottom) + 16px);
+    bottom: calc(var(--safe-bottom) + 6px);
     transform: translate(-50%, 16px);
     opacity: 0;
     pointer-events: none;
@@ -582,7 +584,7 @@
     color: #ffffff;
     font-family: 'Jua', sans-serif;
     font-size: 14px;
-    padding: 10px 20px;
+    padding: 9px 28px;
     transition: opacity 0.2s ease, transform 0.2s ease;
     cursor: pointer;
   }
@@ -659,7 +661,7 @@
   .zoom-inner .empty { font-size: 14px; padding: 20px 0; }
   .zoom-inner .empty b { font-size: 16px; margin-bottom: 5px; }
   .zoom-inner .adv-row { padding: 9px 0; gap: 9px; border-top-color: #f1f3f5; }
-  .zoom-inner .adv-tag { font-size: 13px; padding: 4px 10px; }
+  .zoom-inner .adv-tag { font-size: 15.5px; padding: 1px 9px; }
   .zoom-inner .adv-dishes { font-size: 15.5px; line-height: 1.5; }
   .zoom-inner .adv-minor { font-size: 13px; margin-top: 10px; }
   .zoom-inner .adv-recommend {
@@ -898,7 +900,7 @@
   <main class="grid" id="grid"></main>
 </div>
 
-<button type="button" class="today-float" id="today-btn">오늘로 돌아가기</button>
+<button type="button" class="today-float" id="today-btn">오늘로</button>
 
 <div class="backdrop" id="zoom">
   <div class="sheet zoom-sheet">
@@ -1231,7 +1233,7 @@
               '<p class="adv-recommend-items">같은 재료라도 조리법을 달리해 보세요 (국 · 찜 · 구이)</p></div>';
     }
 
-    html += '<div class="adv-refbox"><p class="adv-reflabel">' + escapeHtml(whenText()) + '에 나온 메인</p>';
+    html += '<div class="adv-refbox"><p class="adv-reflabel">점심에 나온 메인</p>';
     if(!res.order.length){
       html += '<p class="adv-wait">고기·생선 같은 메인 요리를 찾지 못했어요.</p>';
     } else {
