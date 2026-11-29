@@ -470,16 +470,17 @@
   }
   .adv-refbox {
     margin-top: 2px;
-    padding: 8px 10px;
+    padding: 6px 10px;
     border-radius: 14px;
     background: #ffffff;
     box-shadow: 0 2px 8px rgba(255, 143, 163, 0.12);
   }
   .adv-reflabel {
     font-family: 'Jua', sans-serif;
-    font-size: var(--fs-advdish);
-    color: #999999;
-    margin-bottom: 4px;
+    font-size: 10.5px;
+    line-height: 1.2;
+    color: #aaaaaa;
+    margin-bottom: 2px;
   }
 
   .adv-recommend {
@@ -502,7 +503,7 @@
   .adv-recommend-items {
     font-family: 'Jua', sans-serif;
     font-size: 19px;
-    line-height: 1.35;
+    line-height: 1.25;
     color: #e0285a;
     word-break: keep-all;
   }
@@ -515,7 +516,7 @@
     display: flex;
     align-items: flex-start;
     gap: 6px;
-    padding: 5px 0;
+    padding: 3px 0;
     border-top: 1px solid #fae3e8;
   }
   .adv-row:first-of-type { border-top: none; }
@@ -535,7 +536,7 @@
   .adv-dishes {
     font-size: var(--fs-advdish);
     font-weight: bold;
-    line-height: 1.4;
+    line-height: 1.25;
     flex: 1;
     min-width: 0;
     color: #444444;
@@ -673,6 +674,7 @@
   }
   .zoom-inner .adv-recommend-title { font-size: 15px; margin-bottom: 6px; }
   .zoom-inner .adv-recommend-items { font-size: 20px; }
+  .zoom-inner .adv-reflabel { font-size: 13px; margin-bottom: 4px; }
   .zoom-inner .adv-wait { font-size: 14.5px; }
 
   /* ── 설정 모달 내부 요소 ── */
@@ -1274,7 +1276,7 @@
              '<span class="adv-zoom">+</span>' +
            '</div>' +
            '<div class="adv-body">' + bodyHtml +
-             '<p class="adv-hint">터치하면 크게 보기 · 좌우로 밀어 날짜 이동</p>' +
+             '' +
            '</div>';
   }
 
