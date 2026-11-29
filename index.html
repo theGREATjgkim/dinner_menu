@@ -6,7 +6,8 @@
 <title>우리 가족 급식</title>
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<!-- 아이폰 상단 상태바(다이나믹 아일랜드 영역)를 흰색 배경과 자연스럽게 통합 -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="우리가족 급식" />
 <meta name="theme-color" content="#ffffff" />
 <meta name="format-detection" content="telephone=no" />
@@ -30,7 +31,7 @@
     --stitch-mint: #6bcb77;
     --stitch-purple: #b392ac;
     --stitch-orange: #ffa94d;
-    --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.045);
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
 
@@ -69,20 +70,18 @@
     width: 100%;
     max-width: 480px;
     height: 100dvh;
-    background-color: var(--bg-color);
+    background-color: #ffffff;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     position: relative;
   }
 
-  /* ── 상단 헤더 (은우의 공부 스타일) ── */
+  /* ── 상단 헤더 ── */
   .hero {
     flex-shrink: 0;
-    padding: calc(12px + var(--safe-top)) 16px 6px 16px;
-    background-color: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    padding: calc(var(--safe-top) + 12px) 16px 6px 16px;
+    background-color: #ffffff;
     z-index: 20;
   }
 
@@ -127,14 +126,15 @@
   .icon-btn:active { transform: scale(0.92); }
   .icon-btn svg { width: 15px; height: 15px; }
 
-  /* ── 날짜 바 (파스텔 블루 박스) ── */
+  /* ── 날짜 바 (이곳에만 점선 테두리 적용) ── */
   .date-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    background: #eaf5ff;
-    border-radius: 16px;
+    background: #f4faff;
+    border: 2.5px dashed var(--stitch-blue);
+    border-radius: 18px;
     padding: 4px 6px;
   }
 
@@ -143,16 +143,17 @@
     height: 34px;
     flex-shrink: 0;
     border: none;
-    background: rgba(255, 255, 255, 0.8);
+    background: #ffffff;
     border-radius: 12px;
     font-family: 'Jua', sans-serif;
     font-size: 18px;
     line-height: 1;
     color: #1d70b8;
     cursor: pointer;
+    box-shadow: 0 2px 5px rgba(114, 195, 249, 0.2);
     transition: transform 0.12s ease;
   }
-  .nav-btn:active { transform: scale(0.9); background: #ffffff; }
+  .nav-btn:active { transform: scale(0.9); background: #eaf5ff; }
 
   .date-center {
     flex: 1;
@@ -194,7 +195,7 @@
     font-size: 11.5px;
   }
 
-  /* ── 2 x 2 스티치 격자 ── */
+  /* ── 2 x 2 파스텔 카드 격자 (점선 없음) ── */
   .grid {
     flex: 1;
     min-height: 0;
@@ -211,6 +212,7 @@
     display: flex;
     flex-direction: column;
     border-radius: 22px;
+    border: none;
     position: relative;
     overflow: hidden;
     box-shadow: var(--shadow-soft);
@@ -219,30 +221,32 @@
   }
   .card:active, .advice:active { transform: scale(0.985); }
 
-  /* 학교 카드 (은우의 공부 컬러 스티치 박스) */
+  /* 학교 카드 (파스텔 배경 컬러) */
   .card {
-    background-color: #ffffff;
-    border: 2.5px dashed var(--tone-border, var(--stitch-blue));
-    padding: 11px 11px 4px;
+    background-color: var(--tone-card-bg, #f4f9ff);
+    padding: 12px 12px 4px;
   }
 
   .card.t1 {
-    --tone-border: var(--stitch-blue);
-    --tone-soft: #eaf5ff;
+    --tone-card-bg: #f1f8ff;
+    --tone-line: #dcecfb;
+    --tone-soft: #d3ebfd;
     --tone-ink: #1d70b8;
-    --tone-dot: var(--stitch-blue);
+    --tone-dot: #72c3f9;
   }
   .card.t2 {
-    --tone-border: var(--stitch-mint);
-    --tone-soft: #e6f7ed;
+    --tone-card-bg: #f1faf4;
+    --tone-line: #d9f0e1;
+    --tone-soft: #d5f2df;
     --tone-ink: #2e8b57;
-    --tone-dot: var(--stitch-mint);
+    --tone-dot: #6bcb77;
   }
   .card.t3 {
-    --tone-border: var(--stitch-orange);
-    --tone-soft: #fff6ea;
+    --tone-card-bg: #fff6ea;
+    --tone-line: #f7e4cb;
+    --tone-soft: #ffe3c2;
     --tone-ink: #c2680a;
-    --tone-dot: var(--stitch-orange);
+    --tone-dot: #ffa94d;
   }
 
   .card-head {
@@ -253,7 +257,7 @@
     gap: 5px;
     padding-bottom: 7px;
     margin-bottom: 7px;
-    border-bottom: 1.5px dashed #eef0f4;
+    border-bottom: 1.5px solid var(--tone-line);
   }
 
   .school-wrap {
@@ -316,7 +320,7 @@
     font-size: var(--fs-menu);
     font-weight: bold;
     line-height: 1.4;
-    color: #444444;
+    color: #3d4047;
     word-break: keep-all;
   }
 
@@ -346,7 +350,7 @@
   .card-foot {
     margin-top: 8px;
     padding-top: 6px;
-    border-top: 1.5px dashed #eef0f4;
+    border-top: 1px solid var(--tone-line);
     font-family: 'Jua', sans-serif;
     font-size: 10.5px;
     color: var(--muted);
@@ -376,18 +380,17 @@
     display: block;
     height: 11px;
     border-radius: 8px;
-    background: linear-gradient(90deg, #fff0f3, #eaf5ff, #fff0f3);
+    background: rgba(255, 255, 255, 0.75);
     animation: pulse 1.5s ease-in-out infinite;
   }
   .skel i:nth-child(2) { width: 76%; animation-delay: .12s; }
   .skel i:nth-child(3) { width: 58%; animation-delay: .24s; }
   @keyframes pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 
-  /* ── 1번 칸: 저녁 메뉴 참고 (핑크 스티치 + 파스텔 그라데이션) ── */
+  /* ── 1번 칸: 저녁 메뉴 참고 (파스텔 핑크 & 크림 그라데이션, 점선 없음) ── */
   .advice {
-    border: 2.5px dashed var(--stitch-pink);
-    background: linear-gradient(135deg, #fff9ec 0%, #fff3f6 100%);
-    padding: 11px 11px 4px;
+    background: linear-gradient(145deg, #fff5f7 0%, #fff9ec 100%);
+    padding: 12px 12px 4px;
   }
 
   .adv-head {
@@ -398,7 +401,7 @@
     gap: 6px;
     padding-bottom: 7px;
     margin-bottom: 7px;
-    border-bottom: 1.5px dashed #ffd3db;
+    border-bottom: 1.5px solid #ffe0e6;
   }
 
   .adv-head-left {
@@ -438,11 +441,11 @@
     background: #ffffff;
     color: #ff6b8b;
     font-family: 'Jua', sans-serif;
-    font-size: 12px;
+    font-size: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 5px rgba(255, 143, 163, 0.2);
+    box-shadow: 0 2px 5px rgba(255, 143, 163, 0.18);
   }
 
   .adv-body {
@@ -460,14 +463,14 @@
     padding: 10px 11px;
     border-radius: 16px;
     background: #ffffff;
-    border: 2px dashed var(--stitch-yellow);
-    box-shadow: 0 3px 8px rgba(255, 209, 102, 0.18);
+    border: none;
+    box-shadow: 0 3px 10px rgba(255, 143, 163, 0.14);
   }
 
   .adv-recommend-title {
     font-family: 'Jua', sans-serif;
     font-size: 12px;
-    color: #b85d00;
+    color: #d9480f;
     margin-bottom: 3px;
     word-break: keep-all;
   }
@@ -480,9 +483,6 @@
     word-break: keep-all;
   }
 
-  .adv-recommend-alt {
-    border-color: var(--stitch-purple);
-  }
   .adv-recommend-alt .adv-recommend-title { color: #6b4c7a; }
   .adv-recommend-alt .adv-recommend-items { color: #6b4c7a; font-size: 13.5px; }
 
@@ -491,7 +491,7 @@
     align-items: flex-start;
     gap: 6px;
     padding: 5px 0;
-    border-top: 1px dashed #f3d9df;
+    border-top: 1px solid #fae3e8;
   }
   .adv-row:first-of-type { border-top: none; }
 
@@ -501,12 +501,11 @@
     font-size: 10px;
     padding: 2.5px 7px;
     border-radius: 8px;
-    background: #ffffff;
     white-space: nowrap;
   }
   .adv-tag.m { color: #b0254a; background: #ffd3db; }
   .adv-tag.f { color: #1d70b8; background: #d3ebfd; }
-  .adv-tag.e { color: #2e8b57; background: #e6f7ed; }
+  .adv-tag.e { color: #2e8b57; background: #d5f2df; }
 
   .adv-dishes {
     font-size: var(--fs-advdish);
@@ -563,7 +562,7 @@
   }
   .today-float.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 
-  /* ── 모달 & 바텀 시트 (은우의 공부 퍼플 스티치 팝업 스타일) ── */
+  /* ── 팝업 모달 (점선 없는 깔끔한 화이트 라운드 카드) ── */
   .backdrop {
     position: fixed;
     inset: 0;
@@ -586,10 +585,10 @@
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     background: #ffffff;
-    border-radius: 24px;
-    border: 3px dashed var(--stitch-purple);
-    padding: 18px 20px 22px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+    border-radius: 26px;
+    border: none;
+    padding: 20px 20px 22px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
     transform: scale(0.92);
     transition: transform 0.2s ease;
   }
@@ -611,6 +610,7 @@
   .zoom-inner .card-head, .zoom-inner .adv-head {
     padding-bottom: 10px;
     margin-bottom: 12px;
+    border-bottom: 1.5px solid #f1f3f5;
   }
   .zoom-inner .school { font-size: 20px; white-space: normal; }
   .zoom-inner .chip { font-size: 13px; padding: 4px 10px; }
@@ -629,19 +629,25 @@
   .zoom-inner .menu li::before { width: 6px; height: 6px; margin-top: 9px; }
   .zoom-inner .meal-label { font-size: 13px; margin-bottom: 8px; }
   .zoom-inner .meal-block + .meal-block { margin-top: 16px; }
-  .zoom-inner .card-foot { font-size: 13px; margin-top: 14px; padding-top: 10px; }
+  .zoom-inner .card-foot { font-size: 13px; margin-top: 14px; padding-top: 10px; border-top-color: #f1f3f5; }
   .zoom-inner .empty { font-size: 14px; padding: 20px 0; }
   .zoom-inner .empty b { font-size: 16px; margin-bottom: 5px; }
-  .zoom-inner .adv-row { padding: 9px 0; gap: 9px; }
+  .zoom-inner .adv-row { padding: 9px 0; gap: 9px; border-top-color: #f1f3f5; }
   .zoom-inner .adv-tag { font-size: 13px; padding: 4px 10px; }
   .zoom-inner .adv-dishes { font-size: 15.5px; line-height: 1.5; }
   .zoom-inner .adv-minor { font-size: 13px; margin-top: 10px; }
-  .zoom-inner .adv-recommend { margin: 0 0 14px; padding: 14px 15px; border-radius: 18px; }
+  .zoom-inner .adv-recommend {
+    margin: 0 0 14px;
+    padding: 14px 15px;
+    border-radius: 18px;
+    background: #fff5f7;
+    box-shadow: none;
+  }
   .zoom-inner .adv-recommend-title { font-size: 15px; margin-bottom: 6px; }
   .zoom-inner .adv-recommend-items { font-size: 20px; }
   .zoom-inner .adv-wait { font-size: 14.5px; }
 
-  /* ── 설정 시트 내부 요소 (은우의 공부 폼 & 버튼 스타일) ── */
+  /* ── 설정 모달 내부 요소 ── */
   .sheet-head {
     display: flex;
     align-items: center;
@@ -668,10 +674,10 @@
     font-size: 13px;
     line-height: 1.5;
     color: #6b4c7a;
-    background: #f7f1fa;
-    border: 1.5px dashed #d8c2e3;
+    background: #f5effa;
+    border: none;
     border-radius: 15px;
-    padding: 10px 13px;
+    padding: 11px 13px;
     margin-bottom: 14px;
     word-break: keep-all;
   }
@@ -722,7 +728,7 @@
   .sheet-section {
     margin-top: 16px;
     padding-top: 14px;
-    border-top: 1.5px solid #eee4f2;
+    border-top: 1.5px solid #f1f3f5;
   }
   .slot {
     display: flex;
@@ -968,21 +974,19 @@
     if(day.length < 2) day = "0" + day;
     return "" + d.getFullYear() + m + day;
   }
-  function sameDay(a,b){
-    return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
-  }
   function diffDays(a,b){
     var x = new Date(a.getFullYear(),a.getMonth(),a.getDate());
     var y = new Date(b.getFullYear(),b.getMonth(),b.getDate());
     return Math.round((x-y)/86400000);
   }
 
+  /* ── 메뉴명 뒤의 (), (*), *, 알레르기 번호 자동 제거 ── */
   function cleanDish(t){
-    return t
-      .replace(/$([^)]*)$/g, function(m, inner){
-        return /^[0-9.,\s]*$/.test(inner) ? "" : "(" + inner + ")";
-      })
-      .replace(/[0-9]+(\.[0-9]+)*\.?/g, "")
+    return String(t || "")
+      .replace(/\([^)]*\)/g, "")          // (달걀), (1.2.5), (*) 등 모든 소괄호와 내용 제거
+      .replace(/\[[^\]]*\]/g, "")          // [중식] 등 대괄호 제거
+      .replace(/[*＊※★☆#]+/g, "")          // *, ＊ 등 특수 기호 제거
+      .replace(/[0-9]+(\.[0-9]+)*\.?/g, "") // 알레르기 숫자 표기(1.2.5.) 제거
       .replace(/\s{2,}/g, " ")
       .trim();
   }
@@ -995,7 +999,19 @@
     if(!raw) return null;
     try {
       var parsed = JSON.parse(raw);
-      if(parsed && parsed.meals && parsed.meals.length) return parsed;
+      if(parsed && parsed.meals && parsed.meals.length) {
+        // 기존 캐시에 남아있던 괄호/별표도 표시 전 한 번 더 정제
+        for(var i=0; i<parsed.meals.length; i++){
+          var cleanedItems = [];
+          var rawItems = parsed.meals[i].items || [];
+          for(var j=0; j<rawItems.length; j++){
+            var nm = cleanDish(rawItems[j]);
+            if(nm) cleanedItems.push(nm);
+          }
+          parsed.meals[i].items = cleanedItems;
+        }
+        return parsed;
+      }
     } catch(e){}
     return null;
   }
@@ -1021,7 +1037,7 @@
       var meals = [];
       for(var i=0;i<rows.length;i++){
         var r = rows[i];
-        var parts = String(r.DDISH_NM || "").split(/<br\s*\/?>/);
+        var parts = String(r.DDISH_NM || "").split(/<br\s*\/?>/i);
         var items = [];
         for(var j=0;j<parts.length;j++){
           var name = cleanDish(parts[j]);
@@ -1105,7 +1121,11 @@
     if(!picked.length) picked = payload.meals;
     var out = [];
     for(var j=0; j<picked.length; j++){
-      out = out.concat(picked[j].items || []);
+      var arr = picked[j].items || [];
+      for(var k=0; k<arr.length; k++){
+        var cleaned = cleanDish(arr[k]);
+        if(cleaned) out.push(cleaned);
+      }
     }
     return out;
   }
@@ -1255,7 +1275,8 @@
         }
         html += '<ul class="menu">';
         for(var j=0;j<m.items.length;j++){
-          html += "<li>" + escapeHtml(m.items[j]) + "</li>";
+          var cleaned = cleanDish(m.items[j]);
+          if(cleaned) html += "<li>" + escapeHtml(cleaned) + "</li>";
         }
         html += "</ul></div>";
       }
